@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Taylor's Partnerships &amp; Rankings Platform (prototype)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237A0A1B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='17' fill='%23F3E6D3'%3ET%3C/text%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F1EA}
+a{color:#7A0A1B}a:hover{color:#4E0612}
+.nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;color:#F3E6D3;text-decoration:none;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.09);color:#fff}
+.nav a.on{background:#C9A15A;color:#3A0510;font-weight:600}
+.card{background:#fff;border:1px solid #E6DCCB;border-radius:14px;padding:20px;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;box-sizing:border-box}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-size:12px;color:#6B5757;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6DCCB}
+.t td{padding:12px;border-bottom:1px solid #F0E8DB;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A6A3A}
+</style>
+
+<style>
+html{scroll-behavior:auto}
+.screen[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2B1D1D;color:#fff;padding:12px 18px;border-radius:10px;font:500 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+a.card:hover{border-color:#C9A15A}
+</style>
+</head>
+<body>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #2B1D1D; background: #F6F1EA">
+<nav class="nav" aria-label="Main menu" style="flex: 1 1 240px; max-width: 100%; background: #4E0612; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<div style="padding: 4px 12px 20px; border-bottom: 1px solid rgba(201,161,90,0.45); margin-bottom: 12px">
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #F3E6D3">Taylor's</div>
+<div style="font-size: 12px; color: #D9BE8C; letter-spacing: 0.04em">Partnerships &amp; Rankings Platform</div>
+</div>
+<a href="#Main" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="#University360" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>University 360</a>
+<a href="#School" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Schools</a>
+<a href="#Researcher" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Researchers</a>
+<a href="#Rankings" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rankings and IRN</a>
+<a href="#Survey" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>QS Survey</a>
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #D9BE8C; padding: 20px 12px 6px">For data owners</div>
+<a href="#DataOwner" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>My data</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0">
+<div style="background: #F2E3C6; color: #4E0612; font-size: 13px; font-weight: 600; padding: 9px 32px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between">
+<span>Draft prototype for discussion. All names and figures are illustrative sample data.</span>
+<span style="font-weight: 500">Not the final design</span>
+</div>
+<section class="screen" id="screen-Main" data-title="Home: partnerships at a glance">
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 28px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+<div><div class="lbl">Week of 11 January 2027</div><h1 style="margin: 6px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; color: #4E0612; line-height: 1.15">Partnerships at a glance</h1><p style="margin: 8px 0 0; font-size: 15px; color: #6B5757; max-width: 720px; line-height: 1.5">What needs attention across Taylor's partner universities, and how engagement is trending.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end">
+<span style="font-size: 12px; color: #6B5757; font-weight: 600">View as</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; background: #EFE5D4; padding: 4px; border-radius: 12px">
+<a href="#Main" class="btn" style="min-height: 40px; background: #7A0A1B; color: #FFFFFF">PVC</a>
+<a href="#School" class="btn" style="min-height: 40px; color: #4E0612">Head of School</a>
+<a href="#Researcher" class="btn" style="min-height: 40px; color: #4E0612">Researcher</a>
+<a href="#DataOwner" class="btn" style="min-height: 40px; color: #4E0612">Data owner</a>
+</div>
+</div>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Needs attention this week</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px"><a href="#University360" class="card" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #2B1D1D">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #FBEBC8; color: #7A4E00; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+<div style="font-size: 17px; font-weight: 700; line-height: 1.35">4 agreements expire in the next 6 months</div>
+<div style="font-size: 14px; color: #6B5757; line-height: 1.5; flex-grow: 1">University ABC's School of Computing MOA and 3 others. No renewal meeting is scheduled yet.</div>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #7A0A1B">Review renewals<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</a><a href="#Rankings" class="card" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #2B1D1D">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #F6DADA; color: #7A0A1B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></div>
+<div style="font-size: 17px; font-weight: 700; line-height: 1.35">6 partners are one joint paper away from counting for QS IRN</div>
+<div style="font-size: 14px; color: #6B5757; line-height: 1.5; flex-grow: 1">A third co-authored paper by December 2027 would add each one to Taylor's International Research Network.</div>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #7A0A1B">See partners and researchers<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</a><a href="#University360" class="card" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #2B1D1D">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #EFE7DA; color: #4E3A3A; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></div>
+<div style="font-size: 17px; font-weight: 700; line-height: 1.35">5 partners have had no activity for 12 months</div>
+<div style="font-size: 14px; color: #6B5757; line-height: 1.5; flex-grow: 1">For example University JKL: MOU signed in 2024, with no exchange, visit or paper since.</div>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #7A0A1B">See quiet partners<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</a></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">2026 at a glance</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">Compared with 2025</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px"><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Active partner universities</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">134</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">+14%</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,25.7 40.0,20.6 60.0,16.3 80.0,9.8 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Agreements in force</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">246</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">+17%</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,25.9 40.0,20.1 60.0,16.3 80.0,9.1 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Students exchanged</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">790</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">+23%</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,23.7 40.0,20.2 60.0,17.4 80.0,14.4 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Joint papers with partners</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">112</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">+27%</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,24.9 40.0,21.9 60.0,18.1 80.0,14.2 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div></div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+<section class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Where our partners are</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">134 active partner universities</p></div>
+<div style="display: flex; height: 22px; border-radius: 6px; overflow: hidden"><div style="width: 20.90%; background: #4E0612" title="Malaysia"></div><div style="width: 38.81%; background: #7A0A1B" title="Rest of Asia"></div><div style="width: 17.91%; background: #A23B3B" title="Europe"></div><div style="width: 10.45%; background: #C9A15A" title="Oceania"></div><div style="width: 8.21%; background: #D9BE8C" title="Americas"></div><div style="width: 3.73%; background: #EBD3AC" title="Africa and Middle East"></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #4E0612; flex: none"></span><span style="flex-grow: 1">Malaysia</span><b>28</b></div><div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #7A0A1B; flex: none"></span><span style="flex-grow: 1">Rest of Asia</span><b>52</b></div><div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #A23B3B; flex: none"></span><span style="flex-grow: 1">Europe</span><b>24</b></div><div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #C9A15A; flex: none"></span><span style="flex-grow: 1">Oceania</span><b>14</b></div><div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #D9BE8C; flex: none"></span><span style="flex-grow: 1">Americas</span><b>11</b></div><div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #EBD3AC; flex: none"></span><span style="flex-grow: 1">Africa and Middle East</span><b>5</b></div></div>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">How partners engage with us</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">Number of partners active in each area, 2026</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Student mobility</span><b>96 partners</b></div><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 71.64179104477611%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Research papers</span><b>71 partners</b></div><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 52.98507462686567%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Schools: adjuncts and guest lectures</span><b>57 partners</b></div><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 42.53731343283582%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Placement: articulation and credit transfer</span><b>38 partners</b></div><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 28.35820895522388%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Impact Lab projects</span><b>12 partners</b></div><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 8.955223880597014%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div></div>
+</section>
+</div>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Partner relationships</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">Strength counts the five areas of engagement: mobility, placement, schools, Impact Lab and research</p></div>
+<a href="#University360" class="btn" style="background: #FFFFFF; color: #7A0A1B; border: 1px solid #D9C7A8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Open University 360</a>
+</div>
+<div style="overflow-x: auto"><table class="t"><thead><tr><th scope="col" style="width: 30%">University</th><th scope="col" style="width: 18%">Country</th><th scope="col" style="width: 20%">Strength</th><th scope="col" style="width: 16%">Last activity</th><th scope="col" style="width: 16%">Status</th></tr></thead><tbody><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University ABC</a></td><td>Singapore</td><td><div style="display: flex; gap: 3px" aria-label="5 of 5 touchpoints"><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span></div></td><td>14 Oct 2026</td><td><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Strategic</span></td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University DEF</a></td><td>Japan</td><td><div style="display: flex; gap: 3px" aria-label="4 of 5 touchpoints"><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #EADFCC"></span></div></td><td>2 Sep 2026</td><td><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Established</span></td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University GHI</a></td><td>United Kingdom</td><td><div style="display: flex; gap: 3px" aria-label="3 of 5 touchpoints"><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #EADFCC"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #EADFCC"></span></div></td><td>11 Jun 2026</td><td><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Developing</span></td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University MNO</a></td><td>Australia</td><td><div style="display: flex; gap: 3px" aria-label="3 of 5 touchpoints"><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #EADFCC"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #EADFCC"></span></div></td><td>28 Aug 2026</td><td><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Developing</span></td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University JKL</a></td><td>Indonesia</td><td><div style="display: flex; gap: 3px" aria-label="1 of 5 touchpoints"><span style="width: 16px; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #EADFCC"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #EADFCC"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #EADFCC"></span><span style="width: 16px; height: 8px; border-radius: 2px; background: #EADFCC"></span></div></td><td>Mar 2025</td><td><span class="chip" style="background: #FBEBC8; color: #7A4E00">Quiet 12+ months</span></td></tr></tbody></table></div>
+</section>
+
+</div>
+</section>
+<section class="screen" id="screen-University360" data-title="University 360: University ABC" hidden>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 28px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+<div>
+<div style="font-size: 13px; color: #6B5757; margin-bottom: 10px"><a href="#Main">Home</a> / University 360</div>
+<div class="lbl">University 360 · Singapore</div><h1 style="margin: 6px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; color: #4E0612; line-height: 1.15">University ABC</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px"><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Strategic partner</span><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Partner since 2019</span><span class="chip" style="background: #F1E8DA; color: #4E3A3A">QS World #312</span><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Subscribed QS peer</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6B5757">Switch university
+<select style="min-height: 44px; padding: 0 12px; border: 1px solid #D9C7A8; border-radius: 10px; font: inherit; font-size: 14px; color: #2B1D1D; background: #FFFFFF"><option>University ABC</option><option>University DEF</option><option>University GHI</option><option>University JKL</option></select>
+</label>
+<div style="display: flex; align-items: flex-end"><a href="#brief" class="btn" style="background: #7A0A1B; color: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg>Download meeting brief</a></div>
+</div>
+</div>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div class="lbl">Before your next meeting</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px; background: #FBF7F1; border: 1px solid #EADFCC">
+<div style="font-size: 12px; font-weight: 600; color: #6B5757">Relationship strength</div>
+<div style="font-size: 18px; font-weight: 700; color: #2B1D1D">5 of 5 areas</div>
+<div style="display: flex; gap: 4px"><span style="flex: 1; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="flex: 1; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="flex: 1; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="flex: 1; height: 8px; border-radius: 2px; background: #7A0A1B"></span><span style="flex: 1; height: 8px; border-radius: 2px; background: #7A0A1B"></span></div>
+<div style="font-size: 13px; color: #6B5757; line-height: 1.45">Active in mobility, placement, schools, Impact Lab and research</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px; background: #FBF7F1; border: 1px solid #EADFCC">
+<div style="font-size: 12px; font-weight: 600; color: #6B5757">Last activity</div>
+<div style="font-size: 18px; font-weight: 700; color: #2B1D1D">14 Oct 2026</div>
+
+<div style="font-size: 13px; color: #6B5757; line-height: 1.45">ABC delegation visited Taylor's for the MOA review</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px; background: #FBF7F1; border: 1px solid #EADFCC">
+<div style="font-size: 12px; font-weight: 600; color: #6B5757">Next activity</div>
+<div style="font-size: 18px; font-weight: 700; color: #2B1D1D">10 Feb 2027</div>
+
+<div style="font-size: 13px; color: #6B5757; line-height: 1.45">Renewal talks for the School of Computing MOA</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px; background: #FBF7F1; border: 1px solid #EADFCC">
+<div style="font-size: 12px; font-weight: 600; color: #6B5757">Next expiry</div>
+<div style="font-size: 18px; font-weight: 700; color: #2B1D1D">Jan 2028</div>
+
+<div style="font-size: 13px; color: #6B5757; line-height: 1.45">School of Computing MOA: 13 months left</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px; background: #FBF7F1; border: 1px solid #EADFCC">
+<div style="font-size: 12px; font-weight: 600; color: #6B5757">QS IRN</div>
+<div style="font-size: 18px; font-weight: 700; color: #2B1D1D">2 of 3 joint papers</div>
+<div style="display: flex; gap: 4px"><span style="flex: 1; height: 8px; border-radius: 2px; background: #C9A15A"></span><span style="flex: 1; height: 8px; border-radius: 2px; background: #C9A15A"></span><span style="flex: 1; height: 8px; border-radius: 2px; background: #EADFCC"></span></div>
+<div style="font-size: 13px; color: #6B5757; line-height: 1.45">One more paper in 2022–2026 makes ABC count</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; padding-top: 4px">
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5"><span style="color: #7A0A1B; flex: none; margin-top: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Talking point:</b> propose a third joint paper; Dr. B and Prof. X already co-author.</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5"><span style="color: #7A0A1B; flex: none; margin-top: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Talking point:</b> agree the MOA renewal timeline before January 2028.</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5"><span style="color: #7A0A1B; flex: none; margin-top: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Talking point:</b> outbound exchange grew 40% in 2026; explore a second programme.</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Everything Taylor's does with University ABC</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px"><div class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #4E0612"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>Mobility</div><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Active</span>
+</div>
+<div style="font-size: 14px; line-height: 1.5; color: #3D2B2B">1 MOU, 1 MOA. 29 students in 2026: 18 outbound, 11 inbound.</div>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #4E0612"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>Placement</div><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Active</span>
+</div>
+<div style="font-size: 14px; line-height: 1.5; color: #3D2B2B">2 credit transfer pathways and 1 twinning programme.</div>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #4E0612"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Schools</div><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Active</span>
+</div>
+<div style="font-size: 14px; line-height: 1.5; color: #3D2B2B">School of Computing MOA, 2 adjuncts, 3 guest lectures.</div>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #4E0612"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Impact Lab</div><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Active</span>
+</div>
+<div style="font-size: 14px; line-height: 1.5; color: #3D2B2B">1 community project with 120 student volunteers.</div>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #4E0612"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Research</div><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Active</span>
+</div>
+<div style="font-size: 14px; line-height: 1.5; color: #3D2B2B">2 joint papers, in 2025 and 2026.</div>
+</div></div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; align-items: start">
+<section class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Activity timeline</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">Meetings, visits, lectures and papers</p></div>
+<div>
+<div style="display: flex; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; flex: none"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FFFFFF; border: 2px solid #C9A15A; margin-top: 4px"></span><span style="flex-grow: 1; width: 2px; background: #EADFCC; margin-top: 4px"></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><b style="font-size: 14px">10 Feb 2027</b><span class="chip" style="background: #FBEBC8; color: #7A4E00">Planned: Meeting</span></div>
+<div style="font-size: 14px; line-height: 1.45">Renewal talks for the School of Computing MOA</div>
+<div style="font-size: 13px; color: #6B5757">Led by Head of School, Computing</div>
+</div>
+</div>
+<div style="display: flex; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; flex: none"><span style="width: 12px; height: 12px; border-radius: 50%; background: #7A0A1B; border: 2px solid #7A0A1B; margin-top: 4px"></span><span style="flex-grow: 1; width: 2px; background: #EADFCC; margin-top: 4px"></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><b style="font-size: 14px">14 Oct 2026</b><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Visit</span></div>
+<div style="font-size: 14px; line-height: 1.45">ABC delegation visits Taylor's for the MOA review</div>
+<div style="font-size: 13px; color: #6B5757">Led by University Placement Service</div>
+</div>
+</div>
+<div style="display: flex; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; flex: none"><span style="width: 12px; height: 12px; border-radius: 50%; background: #7A0A1B; border: 2px solid #7A0A1B; margin-top: 4px"></span><span style="flex-grow: 1; width: 2px; background: #EADFCC; margin-top: 4px"></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><b style="font-size: 14px">20 Aug 2026</b><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Research</span></div>
+<div style="font-size: 14px; line-height: 1.45">Joint paper accepted: Paper title 2</div>
+<div style="font-size: 13px; color: #6B5757">Led by Dr. B</div>
+</div>
+</div>
+<div style="display: flex; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; flex: none"><span style="width: 12px; height: 12px; border-radius: 50%; background: #7A0A1B; border: 2px solid #7A0A1B; margin-top: 4px"></span><span style="flex-grow: 1; width: 2px; background: #EADFCC; margin-top: 4px"></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><b style="font-size: 14px">6 May 2026</b><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Exchange</span></div>
+<div style="font-size: 14px; line-height: 1.45">Inbound cohort of 11 students welcomed</div>
+<div style="font-size: 13px; color: #6B5757">Led by Global Mobility</div>
+</div>
+</div>
+<div style="display: flex; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; flex: none"><span style="width: 12px; height: 12px; border-radius: 50%; background: #7A0A1B; border: 2px solid #7A0A1B; margin-top: 4px"></span><span style="flex-grow: 1; width: 2px; background: #EADFCC; margin-top: 4px"></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><b style="font-size: 14px">12 Feb 2026</b><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Guest lecture</span></div>
+<div style="font-size: 14px; line-height: 1.45">Prof. X on data science in cities</div>
+<div style="font-size: 13px; color: #6B5757">Led by Dr. A</div>
+</div>
+</div>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<section class="card" style="display: flex; flex-direction: column; gap: 4px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Agreements</h2></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-bottom: 1px solid #F0E8DB">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center"><div style="display: flex; align-items: center; gap: 8px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A0A1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>University MOU</div><span class="chip" style="background: #DDEFE5; color: #1F6B4A">In force</span></div>
+<div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 40%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div>
+<div style="font-size: 13px; color: #6B5757">Mar 2023 to Mar 2028 · 3 years left</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-bottom: 1px solid #F0E8DB">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center"><div style="display: flex; align-items: center; gap: 8px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A0A1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>School of Computing MOA</div><span class="chip" style="background: #FBEBC8; color: #7A4E00">Renew soon</span></div>
+<div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 78%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div>
+<div style="font-size: 13px; color: #6B5757">Jan 2023 to Jan 2028 · 13 months left</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-bottom: 1px solid #F0E8DB">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center"><div style="display: flex; align-items: center; gap: 8px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A0A1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Credit transfer agreement</div><span class="chip" style="background: #DDEFE5; color: #1F6B4A">In force</span></div>
+<div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 15%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div>
+<div style="font-size: 13px; color: #6B5757">Jul 2024 to Jul 2029 · 4.5 years left</div>
+</div>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Joint papers per year</h2></div>
+<div style="display: flex; gap: 8px; height: 130px; align-items: flex-end"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end"><b style="font-size: 13px">0</b><div style="width: 28px; height: 12px; background: #EADFCC; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6B5757">2021</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end"><b style="font-size: 13px">0</b><div style="width: 28px; height: 12px; background: #EADFCC; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6B5757">2022</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end"><b style="font-size: 13px">0</b><div style="width: 28px; height: 12px; background: #EADFCC; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6B5757">2023</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end"><b style="font-size: 13px">0</b><div style="width: 28px; height: 12px; background: #EADFCC; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6B5757">2024</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end"><b style="font-size: 13px">1</b><div style="width: 28px; height: 82px; background: #7A0A1B; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6B5757">2025</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end"><b style="font-size: 13px">1</b><div style="width: 28px; height: 82px; background: #7A0A1B; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6B5757">2026</span></div></div>
+</section>
+</div>
+</div>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">How Taylor's and University ABC compare</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">Lower rank is better</p></div>
+<div style="overflow-x: auto"><table class="t"><thead><tr><th scope="col" style="width: 34%">Ranking</th><th scope="col" style="width: 20%">Taylor's</th><th scope="col" style="width: 22%">University ABC</th><th scope="col" style="width: 24%">Result</th></tr></thead><tbody><tr><td>QS World</td><td>#241</td><td>#312</td><td><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Taylor's ahead</span></td></tr><tr><td>QS Asia</td><td>#42</td><td>#58</td><td><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Taylor's ahead</span></td></tr><tr><td>QS Sustainability</td><td>#180</td><td>#220</td><td><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Taylor's ahead</span></td></tr><tr><td>Computer Science subject</td><td>#301–350</td><td>#151–200</td><td><span class="chip" style="background: #FBEBC8; color: #7A4E00">ABC ahead</span></td></tr></tbody></table></div>
+</section>
+
+</div>
+</section>
+<section class="screen" id="screen-School" data-title="School view: School of Computing and IT" hidden>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 28px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+<div><div class="lbl">School view · Head of School</div><h1 style="margin: 6px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; color: #4E0612; line-height: 1.15">School of Computing and IT</h1><p style="margin: 8px 0 0; font-size: 15px; color: #6B5757; max-width: 720px; line-height: 1.5">Your school's partner universities, engagement and research collaboration in one place.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6B5757">School
+<select style="min-height: 44px; padding: 0 12px; border: 1px solid #D9C7A8; border-radius: 10px; font: inherit; font-size: 14px; color: #2B1D1D; background: #FFFFFF"><option>School of Computing and IT</option><option>School of Medicine</option><option>School of Accounting and Finance</option><option>School of Education</option></select>
+</label>
+<div style="display: flex; align-items: flex-end"><a href="#report" class="btn" style="background: #7A0A1B; color: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg>Download school report</a></div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px"><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Partner universities</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">18</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">+3</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,26.3 40.0,18.9 60.0,15.1 80.0,15.1 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Agreements in force</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">24</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">+4</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,24.2 40.0,21.3 60.0,15.6 80.0,15.6 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Students exchanged</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">86</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">+19%</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,23.2 40.0,19.8 60.0,15.3 80.0,11.9 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Guest lectures</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">11</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">+2</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,25.7 40.0,21.3 60.0,12.7 80.0,12.7 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Joint papers</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">31</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">+29%</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,26.5 40.0,22.9 60.0,18.2 80.0,12.3 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div></div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; align-items: start">
+<section class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Research output</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">Papers per year, and how many were with partner universities</p></div>
+<div style="display: flex; gap: 10px; height: 200px; align-items: flex-end"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<div style="display: flex; gap: 4px; align-items: flex-end"><div style="width: 22px; height: 84px; background: #E3D3B6; border-radius: 5px 5px 0 0" title="All papers: 38"></div><div style="width: 22px; height: 20px; background: #7A0A1B; border-radius: 5px 5px 0 0" title="With partners: 9"></div></div>
+<span style="font-size: 12px; color: #6B5757">2021</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<div style="display: flex; gap: 4px; align-items: flex-end"><div style="width: 22px; height: 97px; background: #E3D3B6; border-radius: 5px 5px 0 0" title="All papers: 44"></div><div style="width: 22px; height: 26px; background: #7A0A1B; border-radius: 5px 5px 0 0" title="With partners: 12"></div></div>
+<span style="font-size: 12px; color: #6B5757">2022</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<div style="display: flex; gap: 4px; align-items: flex-end"><div style="width: 22px; height: 112px; background: #E3D3B6; border-radius: 5px 5px 0 0" title="All papers: 51"></div><div style="width: 22px; height: 33px; background: #7A0A1B; border-radius: 5px 5px 0 0" title="With partners: 15"></div></div>
+<span style="font-size: 12px; color: #6B5757">2023</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<div style="display: flex; gap: 4px; align-items: flex-end"><div style="width: 22px; height: 125px; background: #E3D3B6; border-radius: 5px 5px 0 0" title="All papers: 57"></div><div style="width: 22px; height: 42px; background: #7A0A1B; border-radius: 5px 5px 0 0" title="With partners: 19"></div></div>
+<span style="font-size: 12px; color: #6B5757">2024</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<div style="display: flex; gap: 4px; align-items: flex-end"><div style="width: 22px; height: 145px; background: #E3D3B6; border-radius: 5px 5px 0 0" title="All papers: 66"></div><div style="width: 22px; height: 53px; background: #7A0A1B; border-radius: 5px 5px 0 0" title="With partners: 24"></div></div>
+<span style="font-size: 12px; color: #6B5757">2025</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<div style="display: flex; gap: 4px; align-items: flex-end"><div style="width: 22px; height: 163px; background: #E3D3B6; border-radius: 5px 5px 0 0" title="All papers: 74"></div><div style="width: 22px; height: 68px; background: #7A0A1B; border-radius: 5px 5px 0 0" title="With partners: 31"></div></div>
+<span style="font-size: 12px; color: #6B5757">2026</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #4E3A3A"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #E3D3B6"></span>All papers</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #7A0A1B"></span>With partner universities</span></div>
+<div style="font-size: 14px; line-height: 1.5; padding: 12px 14px; background: #FBF7F1; border-radius: 10px">42% of the school's 2026 papers were co-written with partner universities, up from 24% in 2021.</div>
+</section>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 4px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Coming up for renewal</h2></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #F0E8DB"><span style="display: flex; flex-direction: column"><b style="font-size: 14px">University ABC</b><span style="font-size: 13px; color: #6B5757">School of Computing MOA</span></span><span class="chip" style="background: #FBEBC8; color: #7A4E00">Jan 2028</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #F0E8DB"><span style="display: flex; flex-direction: column"><b style="font-size: 14px">University PQR</b><span style="font-size: 13px; color: #6B5757">Adjunct appointment, Dr. C</span></span><span class="chip" style="background: #F6DADA; color: #8E1B1B">Mar 2027</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #F0E8DB"><span style="display: flex; flex-direction: column"><b style="font-size: 14px">University GHI</b><span style="font-size: 13px; color: #6B5757">Articulation agreement</span></span><span class="chip" style="background: #FBEBC8; color: #7A4E00">Aug 2027</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #F0E8DB"><span style="display: flex; flex-direction: column"><b style="font-size: 14px">University DEF</b><span style="font-size: 13px; color: #6B5757">Student exchange MOA</span></span><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Dec 2028</span></div>
+</section>
+</div>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Partner universities the school works with most</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">2026</p></div>
+<div style="overflow-x: auto"><table class="t"><thead><tr><th scope="col" style="width: 32%">University</th><th scope="col" style="width: 18%">Students exchanged</th><th scope="col" style="width: 17%">Guest lectures</th><th scope="col" style="width: 15%">Adjuncts</th><th scope="col" style="width: 18%">Joint papers</th></tr></thead><tbody><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University ABC</a></td><td>29</td><td>3</td><td>2</td><td>2</td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University GHI</a></td><td>14</td><td>1</td><td>1</td><td>3</td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University DEF</a></td><td>17</td><td>2</td><td>1</td><td>2</td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University MNO</a></td><td>9</td><td>0</td><td>0</td><td>4</td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University PQR</a></td><td>6</td><td>2</td><td>1</td><td>1</td></tr></tbody></table></div>
+</section>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 8px"><div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Researchers most connected to partners</h2></div><a href="#Researcher" class="btn" style="background: #FFFFFF; color: #7A0A1B; border: 1px solid #D9C7A8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>All researchers</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: 32px">
+<a href="#Researcher" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F0E8DB; text-decoration: none; color: #2B1D1D">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #F2E3C6; color: #4E0612; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">RA</span>
+<span style="flex-grow: 1; display: flex; flex-direction: column"><b style="font-size: 14px">Prof. Researcher A</b><span style="font-size: 13px; color: #6B5757">Professor · Data science</span></span>
+<span style="text-align: right; font-size: 13px; color: #6B5757"><b style="color: #2B1D1D; font-size: 15px">9</b> joint papers<br>4 partners</span>
+</a>
+<a href="#Researcher" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F0E8DB; text-decoration: none; color: #2B1D1D">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #F2E3C6; color: #4E0612; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">DB</span>
+<span style="flex-grow: 1; display: flex; flex-direction: column"><b style="font-size: 14px">Dr. B</b><span style="font-size: 13px; color: #6B5757">Senior Lecturer · Cybersecurity</span></span>
+<span style="text-align: right; font-size: 13px; color: #6B5757"><b style="color: #2B1D1D; font-size: 15px">6</b> joint papers<br>3 partners</span>
+</a>
+<a href="#Researcher" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F0E8DB; text-decoration: none; color: #2B1D1D">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #F2E3C6; color: #4E0612; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">DA</span>
+<span style="flex-grow: 1; display: flex; flex-direction: column"><b style="font-size: 14px">Dr. A</b><span style="font-size: 13px; color: #6B5757">Senior Lecturer · Smart cities</span></span>
+<span style="text-align: right; font-size: 13px; color: #6B5757"><b style="color: #2B1D1D; font-size: 15px">5</b> joint papers<br>2 partners</span>
+</a>
+<a href="#Researcher" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F0E8DB; text-decoration: none; color: #2B1D1D">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #F2E3C6; color: #4E0612; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">DE</span>
+<span style="flex-grow: 1; display: flex; flex-direction: column"><b style="font-size: 14px">Dr. E</b><span style="font-size: 13px; color: #6B5757">Lecturer · Software engineering</span></span>
+<span style="text-align: right; font-size: 13px; color: #6B5757"><b style="color: #2B1D1D; font-size: 15px">3</b> joint papers<br>2 partners</span>
+</a>
+</div>
+</section>
+
+</div>
+</section>
+<section class="screen" id="screen-Rankings" data-title="Rankings and IRN" hidden>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 28px">
+
+<div><div class="lbl">Rankings and IRN</div><h1 style="margin: 6px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; color: #4E0612; line-height: 1.15">Where Taylor's stands, and what moves the score</h1><p style="margin: 8px 0 0; font-size: 15px; color: #6B5757; max-width: 720px; line-height: 1.5">QS results for Taylor's, how we compare with our 20 subscribed peers, and the partnerships and papers closest to making a difference.</p></div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px"><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">QS World University Rankings</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600">#241</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">up from #284</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 25.0,24.7 50.0,21.5 75.0,16.6 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div style="font-size: 12px; color: #6B5757">2022 to 2026</div>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">QS Asia University Rankings</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600">#42</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">up from #47</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 25.0,21.8 50.0,17.7 75.0,10.8 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div style="font-size: 12px; color: #6B5757">2022 to 2026</div>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">QS Sustainability Rankings</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600">#180</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">up from #214</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 25.0,22.9 50.0,16.5 75.0,12.0 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div style="font-size: 12px; color: #6B5757">2022 to 2026</div>
+</div></div>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 6px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">QS World indicators: Taylor's against our 20 subscribed peers</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">Scores out of 100. Six of the nine QS World indicators shown</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; background: #EFE5D4; padding: 4px; border-radius: 12px">
+<a href="#world" class="btn" style="min-height: 40px; background: #7A0A1B; color: #FFFFFF">World</a>
+<a href="#asia" class="btn" style="min-height: 40px; color: #4E0612">Asia</a>
+<a href="#subject" class="btn" style="min-height: 40px; color: #4E0612">By subject</a>
+<a href="#sus" class="btn" style="min-height: 40px; color: #4E0612">Sustainability</a>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(180px, 1.3fr) minmax(200px, 2fr) 110px; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid #F0E8DB">
+<div style="display: flex; flex-direction: column"><b style="font-size: 14px">Academic Reputation</b><span style="font-size: 12px; color: #6B5757">30% of the QS World score</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Taylor's</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 41%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">41</b></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Peer avg.</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 52%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">52</b></div>
+</div>
+<div style="text-align: right"><span class="chip" style="background: #FBEBC8; color: #7A4E00">-11 behind</span></div>
+</div><div style="display: grid; grid-template-columns: minmax(180px, 1.3fr) minmax(200px, 2fr) 110px; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid #F0E8DB">
+<div style="display: flex; flex-direction: column"><b style="font-size: 14px">Employer Reputation</b><span style="font-size: 12px; color: #6B5757">15% of the QS World score</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Taylor's</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 63%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">63</b></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Peer avg.</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 58%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">58</b></div>
+</div>
+<div style="text-align: right"><span class="chip" style="background: #DDEFE5; color: #1F6B4A">+5 ahead</span></div>
+</div><div style="display: grid; grid-template-columns: minmax(180px, 1.3fr) minmax(200px, 2fr) 110px; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid #F0E8DB">
+<div style="display: flex; flex-direction: column"><b style="font-size: 14px">Citations per Faculty</b><span style="font-size: 12px; color: #6B5757">20% of the QS World score</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Taylor's</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 38%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">38</b></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Peer avg.</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 49%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">49</b></div>
+</div>
+<div style="text-align: right"><span class="chip" style="background: #FBEBC8; color: #7A4E00">-11 behind</span></div>
+</div><div style="display: grid; grid-template-columns: minmax(180px, 1.3fr) minmax(200px, 2fr) 110px; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid #F0E8DB">
+<div style="display: flex; flex-direction: column"><b style="font-size: 14px">International Research Network</b><span style="font-size: 12px; color: #6B5757">5% of the QS World score</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Taylor's</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 71%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">71</b></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Peer avg.</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 66%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">66</b></div>
+</div>
+<div style="text-align: right"><span class="chip" style="background: #DDEFE5; color: #1F6B4A">+5 ahead</span></div>
+</div><div style="display: grid; grid-template-columns: minmax(180px, 1.3fr) minmax(200px, 2fr) 110px; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid #F0E8DB">
+<div style="display: flex; flex-direction: column"><b style="font-size: 14px">International Faculty Ratio</b><span style="font-size: 12px; color: #6B5757">5% of the QS World score</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Taylor's</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 88%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">88</b></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Peer avg.</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 74%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">74</b></div>
+</div>
+<div style="text-align: right"><span class="chip" style="background: #DDEFE5; color: #1F6B4A">+14 ahead</span></div>
+</div><div style="display: grid; grid-template-columns: minmax(180px, 1.3fr) minmax(200px, 2fr) 110px; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid #F0E8DB">
+<div style="display: flex; flex-direction: column"><b style="font-size: 14px">Employment Outcomes</b><span style="font-size: 12px; color: #6B5757">5% of the QS World score</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Taylor's</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 79%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">79</b></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 64px; font-size: 12px; color: #6B5757">Peer avg.</span><div style="flex-grow: 1"><div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 70%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div></div><b style="font-size: 13px; width: 26px; text-align: right">70</b></div>
+</div>
+<div style="text-align: right"><span class="chip" style="background: #DDEFE5; color: #1F6B4A">+9 ahead</span></div>
+</div>
+</section>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Partners one joint paper away from counting for QS IRN</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">Exactly 2 joint papers in 2022–2026. A third paper makes the partnership count</p></div>
+<a href="#irn" class="btn" style="background: #FFFFFF; color: #7A0A1B; border: 1px solid #D9C7A8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg>Download list</a>
+</div>
+<div style="overflow-x: auto"><table class="t"><thead><tr><th scope="col" style="width: 28%">Partner university</th><th scope="col" style="width: 20%">Joint papers</th><th scope="col" style="width: 26%">Taylor's school</th><th scope="col" style="width: 26%">Researchers to approach</th></tr></thead><tbody><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University ABC</a></td><td>2 (2025, 2026)</td><td>Computing and IT</td><td>Dr. B, Dr. A</td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University DEF</a></td><td>2 (2023, 2026)</td><td>Medicine</td><td>Dr. D, Prof. Researcher A</td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University RST</a></td><td>2 (2024, 2025)</td><td>Accounting and Finance</td><td>Dr. F</td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University UVW</a></td><td>2 (2022, 2025)</td><td>Architecture, Building and Design</td><td>Dr. G</td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University XYZ</a></td><td>2 (2024, 2026)</td><td>Pharmacy</td><td>Dr. H</td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University GHJ</a></td><td>2 (2023, 2024)</td><td>Education</td><td>Dr. I</td></tr></tbody></table></div>
+</section>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Citation watch: papers close to the top 10% in their field</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">A few more citations would move each paper into the top 10%, which lifts Citations per Faculty</p></div>
+<div style="overflow-x: auto"><table class="t"><thead><tr><th scope="col" style="width: 30%">Paper</th><th scope="col" style="width: 22%">Taylor's school</th><th scope="col" style="width: 16%">Citations now</th><th scope="col" style="width: 18%">Needed for top 10%</th><th scope="col" style="width: 14%">Gap</th></tr></thead><tbody><tr><td>Paper title 7 (2024)</td><td>Computing and IT</td><td>41</td><td>46</td><td><span class="chip" style="background: #FBEBC8; color: #7A4E00">5 to go</span></td></tr><tr><td>Paper title 8 (2023)</td><td>Medicine</td><td>58</td><td>61</td><td><span class="chip" style="background: #FBEBC8; color: #7A4E00">3 to go</span></td></tr><tr><td>Paper title 9 (2025)</td><td>Hospitality</td><td>17</td><td>19</td><td><span class="chip" style="background: #FBEBC8; color: #7A4E00">2 to go</span></td></tr><tr><td>Paper title 10 (2022)</td><td>Pharmacy</td><td>70</td><td>72</td><td><span class="chip" style="background: #FBEBC8; color: #7A4E00">2 to go</span></td></tr></tbody></table></div>
+</section>
+
+</div>
+</section>
+<section class="screen" id="screen-Researcher" data-title="Researcher profile" hidden>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 28px">
+
+<div style="font-size: 13px; color: #6B5757"><a href="#School">School of Computing and IT</a> / Researchers</div>
+<section class="card" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 28px">
+<span style="width: 88px; height: 88px; border-radius: 50%; background: #7A0A1B; color: #F3E6D3; font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">RA</span>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px">
+<div class="lbl">Researcher profile · sample</div><h1 style="margin: 6px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; color: #4E0612; line-height: 1.15">Prof. Researcher A</h1>
+<div style="font-size: 15px; color: #4E3A3A">Professor, School of Computing and IT, Faculty of Innovation and Technology</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Data science</span><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Sustainable cities</span><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Education technology</span><span class="chip" style="background: #F1E8DA; color: #4E3A3A">ORCID linked</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end">
+<a href="#rms" class="btn" style="background: #FFFFFF; color: #7A0A1B; border: 1px solid #D9C7A8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Open full CV in RMS</a>
+<span style="font-size: 12px; color: #6B5757">Profile details from RMS; partner links added by the platform</span>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px"><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Papers in 2026</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">9</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">34 since 2021</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,25.7 40.0,21.3 60.0,17.0 80.0,12.7 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Partner universities</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">4</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">co-publishing</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,21.3 40.0,21.3 60.0,12.7 80.0,12.7 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">PhD students supervised</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">6</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">2 co-supervised</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,23.5 40.0,17.0 60.0,17.0 80.0,10.5 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #6B5757; font-weight: 500">Guest lectures at partners</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: #2B1D1D">3</span><span style="font-size: 13px; font-weight: 600; color: #1F6B4A">in 2026</span></div>
+<svg width="100%" height="34" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,30.0 20.0,21.3 40.0,21.3 60.0,12.7 80.0,12.7 100.0,4.0" fill="none" stroke="#7A0A1B" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+</div></div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; align-items: start">
+<section class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Papers per year</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">Darker part: papers with partner universities</p></div>
+<div style="display: flex; gap: 10px; height: 170px; align-items: flex-end"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<b style="font-size: 13px">3</b>
+<div style="width: 34px; display: flex; flex-direction: column; justify-content: flex-end; height: 42px; background: #E3D3B6; border-radius: 6px 6px 0 0; overflow: hidden"><div style="height: 0px; background: #7A0A1B"></div></div>
+<span style="font-size: 12px; color: #6B5757">2021</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<b style="font-size: 13px">4</b>
+<div style="width: 34px; display: flex; flex-direction: column; justify-content: flex-end; height: 56px; background: #E3D3B6; border-radius: 6px 6px 0 0; overflow: hidden"><div style="height: 14px; background: #7A0A1B"></div></div>
+<span style="font-size: 12px; color: #6B5757">2022</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<b style="font-size: 13px">5</b>
+<div style="width: 34px; display: flex; flex-direction: column; justify-content: flex-end; height: 70px; background: #E3D3B6; border-radius: 6px 6px 0 0; overflow: hidden"><div style="height: 14px; background: #7A0A1B"></div></div>
+<span style="font-size: 12px; color: #6B5757">2023</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<b style="font-size: 13px">6</b>
+<div style="width: 34px; display: flex; flex-direction: column; justify-content: flex-end; height: 84px; background: #E3D3B6; border-radius: 6px 6px 0 0; overflow: hidden"><div style="height: 28px; background: #7A0A1B"></div></div>
+<span style="font-size: 12px; color: #6B5757">2024</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<b style="font-size: 13px">7</b>
+<div style="width: 34px; display: flex; flex-direction: column; justify-content: flex-end; height: 98px; background: #E3D3B6; border-radius: 6px 6px 0 0; overflow: hidden"><div style="height: 28px; background: #7A0A1B"></div></div>
+<span style="font-size: 12px; color: #6B5757">2025</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end">
+<b style="font-size: 13px">9</b>
+<div style="width: 34px; display: flex; flex-direction: column; justify-content: flex-end; height: 126px; background: #E3D3B6; border-radius: 6px 6px 0 0; overflow: hidden"><div style="height: 42px; background: #7A0A1B"></div></div>
+<span style="font-size: 12px; color: #6B5757">2026</span></div></div>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 4px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Partner universities co-published with</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">2021 to 2026</p></div>
+<a href="#University360" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid #F0E8DB; text-decoration: none; color: #2B1D1D">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span><b style="font-size: 14px">University ABC</b> <span style="font-size: 13px; color: #6B5757">· Singapore</span></span><b style="font-size: 14px">4 papers</b></div>
+<div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 100%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div>
+</a>
+<a href="#University360" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid #F0E8DB; text-decoration: none; color: #2B1D1D">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span><b style="font-size: 14px">University DEF</b> <span style="font-size: 13px; color: #6B5757">· Japan</span></span><b style="font-size: 14px">2 papers</b></div>
+<div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 50%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div>
+</a>
+<a href="#University360" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid #F0E8DB; text-decoration: none; color: #2B1D1D">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span><b style="font-size: 14px">University MNO</b> <span style="font-size: 13px; color: #6B5757">· Australia</span></span><b style="font-size: 14px">2 papers</b></div>
+<div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 50%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div>
+</a>
+<a href="#University360" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid #F0E8DB; text-decoration: none; color: #2B1D1D">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span><b style="font-size: 14px">University GHI</b> <span style="font-size: 13px; color: #6B5757">· United Kingdom</span></span><b style="font-size: 14px">1 paper</b></div>
+<div style="height: 8px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 25%; height: 100%; background: #7A0A1B; border-radius: 99px"></div></div>
+</a>
+</section>
+</div>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Adjunct appointments at partner universities</h2></div>
+<div style="overflow-x: auto"><table class="t"><thead><tr><th scope="col" style="width: 30%">University</th><th scope="col" style="width: 30%">Role</th><th scope="col" style="width: 20%">Period</th><th scope="col" style="width: 20%">Status</th></tr></thead><tbody><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University ABC</a></td><td>Adjunct Professor</td><td>2024 to 2027</td><td><span class="chip" style="background: #FBEBC8; color: #7A4E00">Renew in 2027</span></td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University DEF</a></td><td>Adjunct Associate Professor</td><td>2025 to 2028</td><td><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Active</span></td></tr></tbody></table></div>
+</section>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Research projects and grants</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">From RMS</p></div>
+<div style="overflow-x: auto"><table class="t"><thead><tr><th scope="col" style="width: 40%">Title</th><th scope="col" style="width: 20%">Role</th><th scope="col" style="width: 20%">Duration</th><th scope="col" style="width: 20%">Level</th></tr></thead><tbody><tr><td>Research grant title 1</td><td>Project leader</td><td>2024 to 2026</td><td>Taylor's University</td></tr><tr><td>Research grant title 2</td><td>Co-researcher</td><td>2023 to 2025</td><td>National</td></tr></tbody></table></div>
+</section>
+
+</div>
+</section>
+<section class="screen" id="screen-Survey" data-title="QS Survey contact drive" hidden>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 28px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+<div><div class="lbl">QS Survey 2027</div><h1 style="margin: 6px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; color: #4E0612; line-height: 1.15">Academic and employer contact drive</h1><p style="margin: 8px 0 0; font-size: 15px; color: #6B5757; max-width: 720px; line-height: 1.5">Staff nominate contacts for the QS reputation surveys. GRID sends the invitations and tracks who responds.</p></div>
+<span class="chip" style="background: #FBEBC8; color: #7A4E00">Nominations close 28 Feb 2027 · 44 days left</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: stretch">
+<section class="card" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<svg width="150" height="150" viewBox="0 0 140 140" role="img" aria-label="71% of the contact target collected">
+<circle cx="70" cy="70" r="54" fill="none" stroke="#EFE5D4" stroke-width="14"/>
+<circle cx="70" cy="70" r="54" fill="none" stroke="#7A0A1B" stroke-width="14" stroke-linecap="round" stroke-dasharray="240.9 339.3" transform="rotate(-90 70 70)"/>
+<text x="70" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="600" fill="#2B1D1D">71%</text>
+<text x="70" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#6B5757">of target</text>
+</svg>
+<div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 14px">
+<div><div style="font-size: 13px; color: #6B5757">Contacts collected</div><div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; font-weight: 600">2,140 <span style="font-size: 16px; color: #6B5757; font-family: Inter, sans-serif; font-weight: 500">of 3,000</span></div></div>
+<div style="display: flex; gap: 24px"><div><div style="font-size: 13px; color: #6B5757">Academic</div><b style="font-size: 18px">1,310</b></div><div><div style="font-size: 13px; color: #6B5757">Employer</div><b style="font-size: 18px">830</b></div></div>
+</div>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Responses so far</h2></div>
+<div style="display: flex; height: 26px; border-radius: 6px; overflow: hidden"><div style="width: 38%; background: #1F6B4A"></div><div style="width: 41%; background: #C9A15A"></div><div style="width: 21%; background: #EADFCC"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #1F6B4A"></span>Completed <b>38%</b></span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #C9A15A"></span>Sent, waiting <b>41%</b></span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #EADFCC"></span>Not sent <b>21%</b></span>
+</div>
+<div style="font-size: 14px; line-height: 1.5; padding: 12px 14px; background: #FBF7F1; border-radius: 10px">Reminders go out automatically every two weeks to contacts who have not responded.</div>
+</section>
+</div>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 8px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Schools against their targets</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">Contacts nominated by each school</p></div>
+<div style="display: grid; grid-template-columns: 24px minmax(160px, 1.4fr) minmax(140px, 2fr) 90px; gap: 12px; align-items: center; padding: 8px 0">
+<b style="font-size: 13px; color: #8A6A3A">1</b><span style="font-size: 14px">Hospitality, Tourism and Events</span><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 100%; height: 100%; background: #1F6B4A; border-radius: 99px"></div></div><span style="font-size: 13px; text-align: right"><b>312</b> / 300</span></div><div style="display: grid; grid-template-columns: 24px minmax(160px, 1.4fr) minmax(140px, 2fr) 90px; gap: 12px; align-items: center; padding: 8px 0">
+<b style="font-size: 13px; color: #8A6A3A">2</b><span style="font-size: 14px">Computing and IT</span><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 95.33333333333334%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div><span style="font-size: 13px; text-align: right"><b>286</b> / 300</span></div><div style="display: grid; grid-template-columns: 24px minmax(160px, 1.4fr) minmax(140px, 2fr) 90px; gap: 12px; align-items: center; padding: 8px 0">
+<b style="font-size: 13px; color: #8A6A3A">3</b><span style="font-size: 14px">Business</span><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 78.28571428571428%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div><span style="font-size: 13px; text-align: right"><b>274</b> / 350</span></div><div style="display: grid; grid-template-columns: 24px minmax(160px, 1.4fr) minmax(140px, 2fr) 90px; gap: 12px; align-items: center; padding: 8px 0">
+<b style="font-size: 13px; color: #8A6A3A">4</b><span style="font-size: 14px">Medicine</span><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 77.0%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div><span style="font-size: 13px; text-align: right"><b>231</b> / 300</span></div><div style="display: grid; grid-template-columns: 24px minmax(160px, 1.4fr) minmax(140px, 2fr) 90px; gap: 12px; align-items: center; padding: 8px 0">
+<b style="font-size: 13px; color: #8A6A3A">5</b><span style="font-size: 14px">Accounting and Finance</span><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 79.2%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div><span style="font-size: 13px; text-align: right"><b>198</b> / 250</span></div><div style="display: grid; grid-template-columns: 24px minmax(160px, 1.4fr) minmax(140px, 2fr) 90px; gap: 12px; align-items: center; padding: 8px 0">
+<b style="font-size: 13px; color: #8A6A3A">6</b><span style="font-size: 14px">Architecture, Building and Design</span><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 64.8%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div><span style="font-size: 13px; text-align: right"><b>162</b> / 250</span></div><div style="display: grid; grid-template-columns: 24px minmax(160px, 1.4fr) minmax(140px, 2fr) 90px; gap: 12px; align-items: center; padding: 8px 0">
+<b style="font-size: 13px; color: #8A6A3A">7</b><span style="font-size: 14px">Education</span><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 60.5%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div><span style="font-size: 13px; text-align: right"><b>121</b> / 200</span></div><div style="display: grid; grid-template-columns: 24px minmax(160px, 1.4fr) minmax(140px, 2fr) 90px; gap: 12px; align-items: center; padding: 8px 0">
+<b style="font-size: 13px; color: #8A6A3A">8</b><span style="font-size: 14px">Law</span><div style="height: 10px; background: #F1E8DA; border-radius: 99px; overflow: hidden"><div style="width: 48.0%; height: 100%; background: #C9A15A; border-radius: 99px"></div></div><span style="font-size: 13px; text-align: right"><b>96</b> / 200</span></div>
+</section>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">My contacts</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">You see only the contacts you added. GRID sees everyone's</p></div>
+<span class="chip" style="background: #F1E8DA; color: #4E3A3A">5 contacts · 1 completed</span>
+</div>
+<form style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding: 16px; background: #FBF7F1; border-radius: 12px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6B5757; flex: 1 1 180px">Name<input placeholder="e.g. Prof. Lee" style="min-height: 44px; padding: 0 12px; border: 1px solid #D9C7A8; border-radius: 10px; font: inherit; font-size: 14px; color: #2B1D1D; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6B5757; flex: 1 1 180px">Organisation<input placeholder="University or company" style="min-height: 44px; padding: 0 12px; border: 1px solid #D9C7A8; border-radius: 10px; font: inherit; font-size: 14px; color: #2B1D1D; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6B5757; flex: 0 1 160px">Type<select style="min-height: 44px; padding: 0 12px; border: 1px solid #D9C7A8; border-radius: 10px; font: inherit; font-size: 14px; color: #2B1D1D; background: #FFFFFF"><option>Academic</option><option>Employer</option></select></label>
+<button type="button" class="btn" style="background: #7A0A1B; color: #FFFFFF; border: 0; cursor: pointer; font: inherit; font-weight: 600">Add contact</button>
+</form>
+<div style="overflow-x: auto"><table class="t"><thead><tr><th scope="col" style="width: 26%">Name</th><th scope="col" style="width: 18%">Type</th><th scope="col" style="width: 30%">Organisation</th><th scope="col" style="width: 26%">Status</th></tr></thead><tbody><tr><td>Prof. Lee</td><td>Academic</td><td>University ABC</td><td><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Completed</span></td></tr><tr><td>Dr. Wong</td><td>Academic</td><td>University DEF</td><td><span class="chip" style="background: #FBEBC8; color: #7A4E00">Sent, waiting</span></td></tr><tr><td>Ms. Tan</td><td>Employer</td><td>Company X</td><td><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Not sent yet</span></td></tr><tr><td>Mr. Raj</td><td>Employer</td><td>Company Y</td><td><span class="chip" style="background: #FBEBC8; color: #7A4E00">Sent, waiting</span></td></tr><tr><td>Prof. Kim</td><td>Academic</td><td>University GHI</td><td><span class="chip" style="background: #F1E8DA; color: #4E3A3A">Not sent yet</span></td></tr></tbody></table></div>
+</section>
+
+</div>
+</section>
+<section class="screen" id="screen-DataOwner" data-title="My data: data owner view" hidden>
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 28px">
+
+<div><div class="lbl">My data · Global Mobility</div><h1 style="margin: 6px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; color: #4E0612; line-height: 1.15">Your data in the platform</h1><p style="margin: 8px 0 0; font-size: 15px; color: #6B5757; max-width: 720px; line-height: 1.5">What the platform has read from your SharePoint lists, and anything that needs a quick check. You keep working in your lists as usual.</p></div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px"><div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="width: 40px; height: 40px; border-radius: 10px; background: #F6E9EA; color: #7A0A1B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></div><span class="chip" style="background: #DDEFE5; color: #1F6B4A">All good</span></div>
+<div style="font-size: 17px; font-weight: 700">Agreements</div>
+<div style="display: flex; gap: 24px"><div><div style="font-size: 12px; color: #6B5757">Records</div><b style="font-size: 18px">42</b></div><div><div style="font-size: 12px; color: #6B5757">Last read by the platform</div><b style="font-size: 15px">Today, 2:00 am</b></div></div>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="width: 40px; height: 40px; border-radius: 10px; background: #F6E9EA; color: #7A0A1B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg></div><span class="chip" style="background: #FBEBC8; color: #7A4E00">2 to check</span></div>
+<div style="font-size: 17px; font-weight: 700">Student mobility</div>
+<div style="display: flex; gap: 24px"><div><div style="font-size: 12px; color: #6B5757">Records</div><b style="font-size: 18px">318</b></div><div><div style="font-size: 12px; color: #6B5757">Last read by the platform</div><b style="font-size: 15px">Today, 2:00 am</b></div></div>
+</div><div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="width: 40px; height: 40px; border-radius: 10px; background: #F6E9EA; color: #7A0A1B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><span class="chip" style="background: #FBEBC8; color: #7A4E00">1 to check</span></div>
+<div style="font-size: 17px; font-weight: 700">Visits and meetings</div>
+<div style="display: flex; gap: 24px"><div><div style="font-size: 12px; color: #6B5757">Records</div><b style="font-size: 18px">57</b></div><div><div style="font-size: 12px; color: #6B5757">Last read by the platform</div><b style="font-size: 15px">Today, 2:00 am</b></div></div>
+</div></div>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 6px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Needs a quick check</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B5757">3 items. Nothing is published until they are fixed</p></div>
+<a href="#sharepoint" class="btn" style="background: #FFFFFF; color: #7A0A1B; border: 1px solid #D9C7A8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>Open my SharePoint list</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid #F0E8DB">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #FBEBC8; color: #7A4E00; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 17H3zM12 10v4M12 17v.5"/></svg></span>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">University name not recognised</b><span style="font-size: 14px; color: #6B5757">'Univ. of ABC' in Student mobility does not match the master list. Did you mean University ABC?</span></div>
+<button type="button" class="btn" style="background: #FFFFFF; color: #7A0A1B; border: 1px solid #D9C7A8; cursor: pointer; font: inherit; font-weight: 600">Choose university</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid #F0E8DB">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #FBEBC8; color: #7A4E00; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 17H3zM12 10v4M12 17v.5"/></svg></span>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">Missing end date</b><span style="font-size: 14px; color: #6B5757">The visit to University GHI on 12 Mar 2027 has no end date.</span></div>
+<button type="button" class="btn" style="background: #FFFFFF; color: #7A0A1B; border: 1px solid #D9C7A8; cursor: pointer; font: inherit; font-weight: 600">Add date</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid #F0E8DB">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #FBEBC8; color: #7A4E00; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 17H3zM12 10v4M12 17v.5"/></svg></span>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">Possible duplicate</b><span style="font-size: 14px; color: #6B5757">Two records for the same outbound cohort to University DEF in September 2026.</span></div>
+<button type="button" class="btn" style="background: #FFFFFF; color: #7A0A1B; border: 1px solid #D9C7A8; cursor: pointer; font: inherit; font-weight: 600">Review both</button>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; align-items: start">
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">Recently added</h2></div>
+<div style="overflow-x: auto"><table class="t"><thead><tr><th scope="col" style="width: 28%">University</th><th scope="col" style="width: 34%">Record</th><th scope="col" style="width: 18%">Date</th><th scope="col" style="width: 20%">Status</th></tr></thead><tbody><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University ABC</a></td><td>Inbound cohort, 11 students</td><td>6 May 2026</td><td><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Live</span></td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University GHI</a></td><td>MOU follow-up visit</td><td>11 Jun 2026</td><td><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Live</span></td></tr><tr><td>Univ. of ABC</td><td>Outbound, 4 students</td><td>2 Dec 2026</td><td><span class="chip" style="background: #FBEBC8; color: #7A4E00">Check name</span></td></tr><tr><td><a href="#University360" style="font-weight: 600; text-decoration: none">University DEF</a></td><td>Taylor's delegation visit</td><td>2 Sep 2026</td><td><span class="chip" style="background: #DDEFE5; color: #1F6B4A">Live</span></td></tr></tbody></table></div>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 18px">
+<div><h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #4E0612">How your data reaches the platform</h2></div>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="width: 32px; height: 32px; border-radius: 50%; background: #7A0A1B; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">1</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 15px">Add or update a record in your list</b><span style="font-size: 14px; color: #6B5757; line-height: 1.5">Use the form in your Microsoft List on SharePoint. The university comes from a dropdown, so names stay consistent.</span></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="width: 32px; height: 32px; border-radius: 50%; background: #7A0A1B; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">2</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 15px">The platform reads it overnight</b><span style="font-size: 14px; color: #6B5757; line-height: 1.5">New and changed records are checked and matched to the right university. Read-only: your list is never changed.</span></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="width: 32px; height: 32px; border-radius: 50%; background: #7A0A1B; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">3</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 15px">It appears for staff the next morning</b><span style="font-size: 14px; color: #6B5757; line-height: 1.5">On University 360, the dashboard and school views. Anything unclear comes back to this page first.</span></div>
+</div>
+</section>
+</div>
+
+</div>
+</section>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var screens = ['Main', 'University360', 'School', 'Rankings', 'Researcher', 'Survey', 'DataOwner'];
+  var toastTimer;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+  function show(id){
+    if (screens.indexOf(id) < 0) id = 'Main';
+    screens.forEach(function(k){ document.getElementById('screen-' + k).hidden = (k !== id); });
+    document.querySelectorAll('.nav a').forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+    });
+    var sec = document.getElementById('screen-' + id);
+    document.title = sec.getAttribute('data-title') + " · Taylor's Partnerships & Rankings (prototype)";
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if (a) {
+      var h = a.getAttribute('href') || '';
+      if (h.charAt(0) === '#' && screens.indexOf(h.slice(1)) < 0) { e.preventDefault(); toast('This button is for show in the prototype.'); }
+      return;
+    }
+    if (e.target.closest('button')) { e.preventDefault(); toast('This button is for show in the prototype.'); }
+  });
+  document.addEventListener('submit', function(e){ e.preventDefault(); });
+  show(location.hash.slice(1) || 'Main');
+})();
+</script>
+</body>
+</html>
