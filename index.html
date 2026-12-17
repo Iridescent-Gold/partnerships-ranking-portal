@@ -35,18 +35,18 @@ a.card:hover{border-color:#C9A15A}
 <body>
 <div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #2B1D1D; background: #F6F1EA">
 <nav class="nav" aria-label="Main menu" style="flex: 1 1 240px; max-width: 100%; background: #4E0612; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
-<div style="padding: 4px 12px 20px; border-bottom: 1px solid rgba(201,161,90,0.45); margin-bottom: 12px">
+<div style="padding: 4px 12px 18px; border-bottom: 1px solid rgba(201,161,90,0.45); margin-bottom: 14px">
 <div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; color: #F3E6D3">Taylor's</div>
 <div style="font-size: 12px; color: #D9BE8C; letter-spacing: 0.04em">Partnerships &amp; Rankings Platform</div>
 </div>
-<a href="#Main" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-<a href="#University360" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>University 360</a>
-<a href="#School" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Schools</a>
-<a href="#Researcher" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Researchers</a>
-<a href="#Rankings" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rankings and IRN</a>
-<a href="#Survey" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>QS Survey</a>
-<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #D9BE8C; padding: 20px 12px 6px">For data owners</div>
-<a href="#DataOwner" class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>My data</a>
+<label for="role" style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #D9BE8C; padding: 0 12px 6px">Viewing as</label>
+<div style="padding: 0 4px 14px">
+<select id="role" style="width: 100%; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(201,161,90,0.6); background: #6A1020; color: #F3E6D3; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+<option value="pvc">PVC / Leadership</option><option value="hos">Head of School</option><option value="res">Researcher</option><option value="own">Data owner</option>
+</select>
+</div>
+<div id="navlinks" style="display: flex; flex-direction: column; gap: 4px"></div>
+<div id="rolenote" style="margin-top: 18px; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.06); color: #E8D5B5; font-size: 12px; line-height: 1.5"></div>
 </nav>
 <main style="flex: 999 1 560px; min-width: 0">
 <div style="background: #F2E3C6; color: #4E0612; font-size: 13px; font-weight: 600; padding: 9px 32px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between">
@@ -58,15 +58,7 @@ a.card:hover{border-color:#C9A15A}
 
 <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
 <div><div class="lbl">Week of 11 January 2027</div><h1 style="margin: 6px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; color: #4E0612; line-height: 1.15">Partnerships at a glance</h1><p style="margin: 8px 0 0; font-size: 15px; color: #6B5757; max-width: 720px; line-height: 1.5">What needs attention across Taylor's partner universities, and how engagement is trending.</p></div>
-<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end">
-<span style="font-size: 12px; color: #6B5757; font-weight: 600">View as</span>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; background: #EFE5D4; padding: 4px; border-radius: 12px">
-<a href="#Main" class="btn" style="min-height: 40px; background: #7A0A1B; color: #FFFFFF">PVC</a>
-<a href="#School" class="btn" style="min-height: 40px; color: #4E0612">Head of School</a>
-<a href="#Researcher" class="btn" style="min-height: 40px; color: #4E0612">Researcher</a>
-<a href="#DataOwner" class="btn" style="min-height: 40px; color: #4E0612">Data owner</a>
-</div>
-</div>
+
 </div>
 
 <section style="display: flex; flex-direction: column; gap: 14px">
@@ -713,34 +705,57 @@ a.card:hover{border-color:#C9A15A}
 <script>
 (function(){
   var screens = ['Main', 'University360', 'School', 'Rankings', 'Researcher', 'Survey', 'DataOwner'];
-  var toastTimer;
+  var ICONS = {"home": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/></svg>", "globe": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18\"/></svg>", "school": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6\"/></svg>", "user": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4-6 8-6s7 2 8 6\"/></svg>", "chart": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></svg>", "mail": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>", "db": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6\" rx=\"8\" ry=\"3\"/><path d=\"M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/></svg>", "cal": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>", "link": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1\"/></svg>", "pause": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 9v6M14 9v6\"/></svg>", "arrow": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>", "doc": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6\"/></svg>", "down": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v12M6 11l6 6 6-6M4 20h16\"/></svg>", "check": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg>", "alert": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l9 17H3zM12 10v4M12 17v.5\"/></svg>"};
+  var ROLES = {
+    pvc: {home: 'Main', note: 'Leadership view: the whole portfolio of partner universities across Taylor’s.', items: [['Main','home','Overview'],['University360','globe','University 360'],['School','school','Schools'],['Researcher','user','Researchers'],['Rankings','chart','Rankings and IRN'],['Survey','mail','QS Survey progress']]},
+    hos: {home: 'School', note: 'Head of School view: your school’s partners, researchers and targets.', items: [['School','school','My school'],['University360','globe','Our partner universities'],['Researcher','user','Our researchers'],['Rankings','chart','Rankings and IRN'],['Survey','mail','School survey target']]},
+    res: {home: 'Researcher', note: 'Researcher view: your profile, your partners and your QS contacts.', items: [['Researcher','user','My profile'],['University360','globe','My partner universities'],['Rankings','chart','Citation watch and IRN'],['Survey','mail','My QS contacts']]},
+    own: {home: 'DataOwner', note: 'Data owner view: what the platform has read from your SharePoint lists.', items: [['DataOwner','db','My data'],['University360','globe','How it shows to staff']]}
+  };
+  var role = 'pvc', current = 'Main', toastTimer;
   function toast(msg){
     var t = document.getElementById('toast');
     t.textContent = msg; t.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
   }
-  function show(id){
-    if (screens.indexOf(id) < 0) id = 'Main';
-    screens.forEach(function(k){ document.getElementById('screen-' + k).hidden = (k !== id); });
-    document.querySelectorAll('.nav a').forEach(function(a){
-      a.classList.toggle('on', a.getAttribute('href') === '#' + id);
-    });
-    var sec = document.getElementById('screen-' + id);
+  function drawNav(){
+    var html = ROLES[role].items.map(function(it){
+      return '<a href="#' + it[0] + '" class="' + (it[0] === current ? 'on' : '') + '">' + ICONS[it[1]] + it[2] + '</a>';
+    }).join('');
+    document.getElementById('navlinks').innerHTML = html;
+    document.getElementById('rolenote').textContent = ROLES[role].note;
+    document.getElementById('role').value = role;
+  }
+  function parse(){
+    var h = location.hash.slice(1).split('/');
+    var r = ROLES[h[0]] ? h[0] : role;
+    var sc = ROLES[h[0]] ? h[1] : h[0];
+    return [r, screens.indexOf(sc) >= 0 ? sc : ROLES[r].home];
+  }
+  function render(){
+    var p = parse(); role = p[0]; current = p[1];
+    screens.forEach(function(k){ document.getElementById('screen-' + k).hidden = (k !== current); });
+    drawNav();
+    var sec = document.getElementById('screen-' + current);
     document.title = sec.getAttribute('data-title') + " · Taylor's Partnerships & Rankings (prototype)";
     window.scrollTo(0, 0);
   }
-  window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); });
+  function go(r, sc){ var h = '#' + r + '/' + sc; if (location.hash === h) render(); else location.hash = h; }
+  window.addEventListener('hashchange', render);
+  document.getElementById('role').addEventListener('change', function(e){ go(e.target.value, ROLES[e.target.value].home); });
   document.addEventListener('click', function(e){
     var a = e.target.closest('a');
     if (a) {
-      var h = a.getAttribute('href') || '';
-      if (h.charAt(0) === '#' && screens.indexOf(h.slice(1)) < 0) { e.preventDefault(); toast('This button is for show in the prototype.'); }
+      var h = (a.getAttribute('href') || '').slice(1);
+      if (a.getAttribute('href').charAt(0) !== '#') return;
+      e.preventDefault();
+      if (screens.indexOf(h) >= 0) go(role, h); else toast('This button is for show in the prototype.');
       return;
     }
     if (e.target.closest('button')) { e.preventDefault(); toast('This button is for show in the prototype.'); }
   });
   document.addEventListener('submit', function(e){ e.preventDefault(); });
-  show(location.hash.slice(1) || 'Main');
+  render();
 })();
 </script>
 </body>
